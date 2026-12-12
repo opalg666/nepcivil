@@ -30,6 +30,21 @@ Engineering news and explainers from Nepal. A static site, ready for GitHub Page
 - **Submit the sitemap** in Google Search Console.
 - **After approval:** paste the AdSense `<script>` tag into the `<head>` of `index.html` and each page in `p/`, replace the grey "Advertisement" boxes with ad units, and add an `ads.txt` file at the root with the line Google gives you.
 
-## Adding new posts
+## Adding a post yourself
 
-New daily posts go into the `POSTS` list in `index.html` (or the library in `posts.json`), then the post pages and sitemap are rebuilt and re-uploaded.
+1. In this repository on github.com, open the `tools/posts` folder.
+2. Open `_TEMPLATE.md`, copy everything, then go back and click **Add file → Create new file**.
+3. Name the file `YYYY-MM-DD-short-title.md` (for example `2026-12-15-laps-in-columns.md`), paste the template and fill it in:
+   - `title`, `date`, `time` (Nepal time, e.g. 09:00), `category` and `summary` are required.
+   - `category` is one of: Hydropower, Water & environment, Tunnels & roads, Bridges, Structural, Materials, Construction management, Careers, Policy & investment.
+   - List sources under `sources:` as `- Name | https://link`.
+   - Write the article under the second `---` line. Blank line between paragraphs, `## ` for headings, `- ` for bullets, `**bold**`, `[link](https://...)`, and a `:::box Title` … `:::` block for a takeaway box.
+4. Click **Commit changes**. GitHub rebuilds and publishes the site in about a minute (watch the **Actions** tab).
+
+To fix a typo later, open your `.md` file, click the pencil icon, edit and commit. To remove a post, delete its file.
+
+The newest date across all posts becomes "Today's posts" on the home page; older posts move to the library.
+
+## How the site is built
+
+`tools/build.py` turns `tools/template.html`, `tools/data/*.json` and `tools/posts/*.md` into `index.html`, `posts.json`, `p/*.html` and `sitemap.xml`. GitHub Actions (`.github/workflows/build.yml`) runs it on every commit. A scheduled Claude task adds 2–3 news posts every morning following `tools/DAILY.md`.
