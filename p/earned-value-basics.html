@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earned value management for site engineers | Nirman Diary</title>
+<meta name="description" content="Three numbers tell you whether a project is over budget, behind schedule or both. A plain-language guide to earned value management with a worked example.">
+<link rel="canonical" href="https://opalg666.github.io/nepcivil/p/earned-value-basics.html">
+<meta property="og:title" content="Earned value management for site engineers"><meta property="og:description" content="Three numbers tell you whether a project is over budget, behind schedule or both. A plain-language guide to earned value management with a worked example."><meta property="og:type" content="article"><meta property="og:url" content="https://opalg666.github.io/nepcivil/p/earned-value-basics.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Earned value management for site engineers", "description": "Three numbers tell you whether a project is over budget, behind schedule or both. A plain-language guide to earned value management with a worked example.", "datePublished": "2026-12-12", "author": {"@type": "Organization", "name": "Nirman Diary"}, "mainEntityOfPage": "https://opalg666.github.io/nepcivil/p/earned-value-basics.html"}</script>
+<!-- Paste your AdSense <script> tag here once approved -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--ink:light-dark(#111827,#e8ecf3);--mute:light-dark(#4b5563,#a3adbf);--blue:light-dark(#0a3a8c,#8fb0ff);--deep:#0a2a63;--red:light-dark(#c8102e,#ff6b7d);--soft:light-dark(#eef2f8,#131d31);--rule:light-dark(#d8dee8,#25314a)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,.meta,.tag,.btn{font-family:Archivo,system-ui,sans-serif}a{color:var(--blue)}
+header{border-bottom:1px solid var(--rule)}header .w{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw);display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 22px Archivo,sans-serif;color:var(--ink);text-decoration:none}.logo b{color:var(--red)}
+header nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}header nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px}
+.phead{background:var(--deep);color:#fff}.phead .w{max-width:820px;margin:0 auto;padding:clamp(28px,5vw,56px) max(16px,4vw)}
+.phead h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:10px 0 14px}.phead p{color:#dbe4f5;font-size:18px;margin:0 0 12px}.phead .meta{color:#b9c7e3;font-size:13px}.tag{color:#ffb3bd;font-size:13px;font-weight:700}
+.body{max-width:820px;margin:0 auto;padding:32px max(16px,4vw) 56px}.body h2{font-size:26px;margin:34px 0 10px;line-height:1.15}
+.body blockquote{margin:24px 0;padding:6px 0 6px 18px;border-left:4px solid var(--red);font-style:italic;font-size:19px}
+.box{background:var(--soft);border-radius:10px;padding:18px 20px;margin:24px 0}.box h3{margin:0 0 8px;font-size:17px}
+.src{border-top:1px solid var(--rule);margin-top:36px;padding-top:16px;font-size:15px}
+.ad{display:grid;place-items:center;border:1px dashed var(--rule);border-radius:6px;background:var(--soft);color:var(--mute);font:500 13px Archivo,sans-serif;min-height:120px;margin:24px 0}
+.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rel a{display:block;border:1px solid var(--rule);border-radius:10px;padding:14px;text-decoration:none;color:var(--ink)}.rel a b{font:700 17px/1.3 Archivo,sans-serif;display:block}
+@media(max-width:640px){.rel{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--rule);font:500 14px Archivo,sans-serif;color:var(--mute)}footer .w{max-width:1240px;margin:0 auto;padding:24px max(16px,4vw);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}</style></head><body>
+<header><div class="w"><a class="logo" href="../index.html">Nirman<b>.</b>Diary</a><nav><a href="../index.html#pulse">Nepal pulse</a><a href="../index.html#today">Today</a><a href="../index.html#careers">Careers</a><a href="../index.html#community">Community</a><a href="../index.html#archive">Library</a></nav></div></header>
+<main><div class="phead"><div class="w"><span class="tag">Construction management</span><h1>Earned value management for site engineers</h1><p>Three numbers tell you whether a project is over budget, behind schedule or both. A plain-language guide to earned value management with a worked example.</p><span class="meta">Nirman Diary · 12 December 2026 · 3 min read</span></div></div>
+<article class="body"><p>Project managers are often asked two questions: are we on schedule, and are we on budget? Many answer by comparing what's been spent with the budget. That answer can be badly misleading. Earned value management (EVM) gives a much clearer picture with just three numbers.</p>
+<h2>Why spending alone misleads</h2>
+<p>Suppose a project budgeted Rs 10 crore to be spent by now and has actually spent Rs 9 crore. It looks under budget. But what if only Rs 7 crore worth of work has been done? Then it's behind schedule and over budget at the same time. You can only see that by measuring the value of work completed.</p><div class="ad">Advertisement · in-article</div>
+<h2>The three numbers</h2>
+<ul><li><b>Planned value (PV):</b> the budgeted cost of the work scheduled to be done by now. It comes from the baseline programme and budget.</li><li><b>Earned value (EV):</b> the budgeted cost of the work actually done by now. Measure the work completed and value it at budget rates.</li><li><b>Actual cost (AC):</b> what's actually been spent to do that work.</li></ul>
+<h2>The variances</h2>
+<ul><li><b>Schedule variance (SV) = EV − PV.</b> Negative means behind schedule.</li><li><b>Cost variance (CV) = EV − AC.</b> Negative means over budget.</li></ul>
+<h2>The indices</h2>
+<ul><li><b>Schedule performance index (SPI) = EV ÷ PV.</b> Below 1 means behind schedule. An SPI of 0.8 means you're achieving 80 percent of planned progress.</li><li><b>Cost performance index (CPI) = EV ÷ AC.</b> Below 1 means over budget. A CPI of 0.9 means you get Rs 90 of work for every Rs 100 spent.</li></ul>
+<h2>A worked example</h2>
+<p>A road contract has a total budget of Rs 50 crore. By the end of month 12:</p>
+<ul><li>The plan said Rs 20 crore of work should be done: PV = 20.</li><li>Measured work completed is worth Rs 16 crore at contract rates: EV = 16.</li><li>The contractor has actually spent Rs 18 crore: AC = 18.</li></ul>
+<p>SV = 16 − 20 = −4 crore, so the job is behind. SPI = 16 ÷ 20 = 0.8. CV = 16 − 18 = −2 crore, so it's over budget. CPI = 16 ÷ 18 ≈ 0.89.</p>
+<h2>Forecasting</h2>
+<p>EVM also gives a simple forecast of the final cost. If current cost performance continues, the estimate at completion (EAC) is roughly the budget at completion divided by CPI: 50 ÷ 0.89 ≈ Rs 56 crore. That's a warning of a Rs 6 crore overrun, available a year before completion, while there's still time to act.</p>
+<p>Schedule forecasts are rougher, because SPI tends towards 1 at the end of every project, finished or not. Use the critical path programme for time forecasts and EVM mainly for cost.</p>
+<h2>Making EVM work</h2>
+<ul><li><b>A good baseline:</b> a realistic programme with costs loaded onto activities.</li><li><b>Honest measurement:</b> agreed rules for measuring partial completion.</li><li><b>Timely cost data:</b> actual costs recorded against the same work packages.</li><li><b>Regular reporting:</b> monthly at least.</li></ul>
+<h2>Where it's useful in Nepal</h2>
+<p>Contractors can use EVM internally to spot loss-making packages early. Clients and consultants can use it to see real performance behind physical and financial progress figures. Even a simple spreadsheet version is far better than tracking spending alone.</p>
+<h2>Common questions</h2><p><b>Is EVM for contractors or clients?</b> Both.</p><p><b>What is BAC?</b> Budget at completion, the total planned budget.</p><h2>Mistakes to avoid</h2><ul><li>Poor baselines.</li><li>Inconsistent measurement.</li></ul><div class="box"><h3>Remember</h3><p>SPI below 1: behind. CPI below 1: over budget. Both below 1: act now.</p></div><div class="ad">Advertisement · 336 × 280</div><h2>Keep reading</h2><div class="rel"><a href="critical-path-method.html"><span class="tag" style="color:var(--red)">Construction management</span><b>Critical path in plain words: which delays actually delay the project</b></a><a href="s-curve-progress.html"><span class="tag" style="color:var(--red)">Construction management</span><b>S-curves: how to tell if a project is really on track</b></a><a href="fidic-contracts-intro.html"><span class="tag" style="color:var(--red)">Construction management</span><b>FIDIC contracts: a field guide for Nepali engineers</b></a><a href="egp-bidding-nepal.html"><span class="tag" style="color:var(--red)">Construction management</span><b>Bidding on Nepal&#x27;s e-GP system: tips for first-time contractors</b></a></div></article></main>
+<footer><div class="w"><span>© 2026 Nirman Diary · <a href="mailto:dairynirman@gmail.com">dairynirman@gmail.com</a></span><span><a href="../index.html#about">About</a> · <a href="../index.html#privacy">Privacy policy</a> · <a href="../index.html#terms">Terms</a> · <a href="../index.html#disclaimer">Disclaimer</a> · <a href="../index.html#contact">Contact</a></span></div></footer>
+</body></html>
