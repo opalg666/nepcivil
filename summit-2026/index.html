@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal Infrastructure Summit 2026: project dashboard | Nirman Diary</title>
+<meta name="description" content="Interactive tracker of the projects pitched at the Nepal Infrastructure Summit 2026: costs, sectors, proponents, the 22-project priority list and MoUs signed.">
+<link rel="canonical" href="https://opalg666.github.io/nepcivil/summit-2026/">
+<meta property="og:title" content="Nepal Infrastructure Summit 2026: project dashboard"><meta property="og:description" content="Every named project, by sector and cost, with the priority list and MoUs."><meta property="og:type" content="website"><meta property="og:url" content="https://opalg666.github.io/nepcivil/summit-2026/">
+<!-- Paste your AdSense <script> tag here once approved -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--ink:light-dark(#111827,#e8ecf3);--mute:light-dark(#4b5563,#a3adbf);--blue:light-dark(#0a3a8c,#8fb0ff);--deep:#0a2a63;--red:light-dark(#c8102e,#ff6b7d);--soft:light-dark(#eef2f8,#131d31);--rule:light-dark(#d8dee8,#25314a);--bar:light-dark(#2856b8,#7fa2f5);--barmute:light-dark(#c9d3e6,#2c3a57);--grid:light-dark(#e6eaf1,#1c2740)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,.meta,.tag,button,input,select,label,table,.kpi,.chart,.count{font-family:Archivo,system-ui,sans-serif}a{color:var(--blue)}
+header{border-bottom:1px solid var(--rule)}header .w{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw);display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 22px Archivo,sans-serif;color:var(--ink);text-decoration:none}.logo b{color:var(--red)}
+header nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}header nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px}
+.phead{background:var(--deep);color:#fff}.phead .w{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,52px) max(16px,4vw)}
+.phead h1{font-size:clamp(28px,4.2vw,44px);line-height:1.08;margin:10px 0 12px;max-width:900px}.phead p{color:#dbe4f5;font-size:18px;margin:0 0 10px;max-width:780px}.phead .meta{color:#b9c7e3;font-size:13px}.tag{color:#ffb3bd;font-size:13px;font-weight:700}
+.meta{font-size:13px;color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(16px,4vw) 56px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+.kpi{border:1px solid var(--rule);border-radius:10px;padding:14px 16px}.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1}.kpi span{font-size:13px;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 0;border-block:1px solid var(--rule);margin-bottom:24px;position:sticky;top:0;background:var(--bg);z-index:5}
+.filters input[type=search],.filters select{font-size:15px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.filters input[type=search]{min-width:220px;flex:1 1 220px}
+.filters label{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.filters button{font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--rule);border-radius:12px;padding:18px 18px 12px}.card h2{font-size:19px;margin:0 0 2px}.card .meta{margin:0 0 12px;display:block}
+.chart .row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 76px;align-items:center;gap:10px;padding:3px 0;cursor:pointer;border-radius:6px}
+.chart.proj .row{grid-template-columns:minmax(0,210px) minmax(0,1fr) 76px;cursor:default}
+.chart .row:hover{background:var(--soft)}.chart .lbl{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart .track{height:14px;position:relative;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/25% 100%}
+.chart .fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px;transition:width .25s}
+.chart .row.dim .fill{background:var(--barmute)}.chart .val{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.chart .row.sel .lbl{font-weight:700}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px/1.4 Archivo,sans-serif;padding:8px 10px;border-radius:8px;max-width:280px;z-index:20;display:none}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--soft);font-weight:700;cursor:pointer;white-space:nowrap;position:sticky;top:0}th[aria-sort=ascending]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.name{font-weight:600;min-width:220px}td.note{color:var(--mute);min-width:220px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.Pitched{background:light-dark(#e5e7eb,#2a3448)}.pill.MoU{background:light-dark(#cdeccf,#1d4a2a)}
+.star{color:var(--red);font-weight:800}
+.count{font-size:14px;color:var(--mute);margin:0 0 10px}
+.notes{max-width:820px;font-size:16px}.notes h2{font-size:22px;margin:32px 0 8px}
+.ad{display:grid;place-items:center;border:1px dashed var(--rule);border-radius:6px;background:var(--soft);color:var(--mute);font:500 13px Archivo,sans-serif;min-height:100px;margin:28px 0}
+footer{border-top:1px solid var(--rule);font:500 14px Archivo,sans-serif;color:var(--mute)}footer .w{max-width:1240px;margin:0 auto;padding:24px max(16px,4vw);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:var(--mute)}
+</style></head><body>
+<header><div class="w"><a class="logo" href="../index.html">Nirman<b>.</b>Diary</a><nav><a href="../index.html#pulse">Nepal pulse</a><a href="../index.html#today">Today</a><a href="../index.html#careers">Careers</a><a href="../index.html#community">Community</a><a href="../index.html#archive">Library</a></nav></div></header>
+<main>
+<div class="phead"><div class="w"><span class="tag">Policy &amp; investment · Dashboard</span><h1>Nepal Infrastructure Summit 2026: every named project, in one place</h1><p>47 projects were pitched to investors in Kathmandu on 9–10 December. Filter them by sector, search by name, and see where the money is meant to go.</p><span class="meta">Nirman Diary · Updated 12 December 2026 · Read the analysis: <a href="../p/summit-47-projects.html" style="color:#fff">47 projects, one promise</a></span></div></div>
+<div class="wrap">
+<div class="kpis" id="kpis"></div>
+<div class="filters" role="search">
+  <input type="search" id="q" placeholder="Search project or proponent…" aria-label="Search projects">
+  <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+  <label><input type="checkbox" id="prio"> Priority-22 only</label>
+  <label><input type="checkbox" id="mou"> MoU signed only</label>
+  <button id="reset" type="button">Reset</button>
+</div>
+<div class="grid2">
+  <section class="card"><h2>Stated cost by sector</h2><span class="meta">Rs billion · click a sector to filter</span><div class="chart" id="bySector"></div></section>
+  <section class="card"><h2>Largest projects</h2><span class="meta">Rs billion · top 10 of the current selection</span><div class="chart proj" id="byProject"></div></section>
+</div>
+<div class="ad">Advertisement · 728 × 90</div>
+<p class="count" id="count"></p>
+<div class="tablewrap"><table id="tbl"><thead><tr>
+<th data-k="name">Project</th><th data-k="sector">Sector</th><th data-k="cost" class="num">Cost (Rs bn)</th><th data-k="status">Status</th><th data-k="prio">Priority 22</th><th data-k="by">Proponent</th><th data-k="note">Notes</th>
+</tr></thead><tbody></tbody></table></div>
+<div class="notes">
+<h2>How to read this</h2>
+<p>News coverage named about 36 of the 47 projects. We've added three that appear only on the government's 22-project priority list and three projects that signed MoUs at the summit. Costs are as reported. For the three priority-list-only projects, the priority-list figure is used. Where a range was given, the lower figure is used. Where no cost was reported, the cell is blank and the project is left out of the totals and charts. Priority-list costs sometimes differ slightly from other reports (Upper Arun is Rs 208 bn there, for example).</p>
+<p>At the close, organisers reported 105 expressions of interest across 28 projects and five MoUs. Converting those into financed projects is the real test, and we'll update the status column as things move.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://thehimalayantimes.com/business/govt-pitches-47-projects-to-investors-as-infrastructure-summit-opens">The Himalayan Times: Govt pitches 47 projects to investors</a></li>
+<li><a href="https://theannapurnaexpress.com/story/69450/">The Annapurna Express: Metro rail to hydropower projects await investment</a></li>
+<li><a href="https://theannapurnaexpress.com/story/69427/">The Annapurna Express: 22 projects worth Rs 400 billion</a></li>
+<li><a href="https://theannapurnaexpress.com/story/69502/">The Annapurna Express: Five MoUs signed</a></li>
+<li><a href="https://www.spotlightnepal.com/2026/12/10/investment-commitments-worth-npr-336-billion-infrastructure-conference/">Spotlight Nepal: 105 investment proposals for 28 projects</a></li>
+</ul>
+<p class="meta">Spotted an error or have an update on a project? Email <a href="mailto:dairynirman@gmail.com">dairynirman@gmail.com</a>.</p>
+</div>
+</div>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<footer><div class="w"><span>© 2026 Nirman Diary · <a href="mailto:dairynirman@gmail.com">dairynirman@gmail.com</a></span><span><a href="../index.html#about">About</a> · <a href="../index.html#privacy">Privacy policy</a> · <a href="../index.html#terms">Terms</a> · <a href="../index.html#disclaimer">Disclaimer</a> · <a href="../index.html#contact">Contact</a></span></div></footer>
+<script>
+const P=[
+["Kathmandu Valley Metro Rail (first section, 62.5 km)","Rail",682,"Pitched",0,"Kathmandu Valley Metro Rail Promotion Group","Largest project at the summit"],
+["Budhigandaki Multipurpose","Hydropower",400,"Pitched",1,"Budhigandaki Hydropower Co. Ltd",""],
+["Dudhkoshi Storage Hydroelectric","Hydropower",381,"Pitched",1,"Dudhkoshi Hydropower Co. Ltd","Priority list: Rs 381.25 bn"],
+["Majhitar–Shaktikhor tunnel route and mixed city","Roads & tunnels",260,"Pitched",1,"Department of Roads","Priority list: Rs 250 bn"],
+["Chandragiri–Chitlang–Palung–Chitwan fast track","Roads & tunnels",221,"Pitched",1,"Department of Roads","Priority list: Rs 221.12 bn"],
+["Upper Arun Hydropower","Hydropower",200.8,"Pitched",1,"Upper Arun Hydroelectric Ltd","Priority list: Rs 208 bn"],
+["Tamor Reservoir Hydropower","Hydropower",200,"Pitched",1,"","Only on the 22-project priority list"],
+["Nijgadh International Airport","Aviation",162,"Pitched",1,"Civil Aviation Authority of Nepal",""],
+["Butwal–Pokhara fast track","Roads & tunnels",80,"Pitched",1,"Department of Roads",""],
+["Kohalpur–Surkhet fast track","Roads & tunnels",67,"Pitched",1,"Department of Roads","Priority list: Rs 67.5 bn"],
+["Maheshphant Satellite IT City","Urban & IT",55,"Pitched",1,"Kathmandu Valley Development Authority",""],
+["Tribhuvan International Airport new terminal","Aviation",51.95,"Pitched",0,"Civil Aviation Authority of Nepal","Cost approximate"],
+["Dhaubadi Iron Mining and Iron & Steel Industry","Industry & mining",51.25,"Pitched",1,"Dhaubadi Iron Co. Ltd",""],
+["Rolwaling–Manang AI data centre","Urban & IT",50,"Pitched",1,"","Proponent not named in reports"],
+["Chhahare Satellite Logistic City","Logistics",50,"Pitched",1,"Kathmandu Valley Development Authority",""],
+["Manedovan Eco Town","Urban & IT",45,"Pitched",1,"Kathmandu Valley Development Authority",""],
+["Shaktikhor Industrial Park","Industry & mining",40,"Pitched",1,"Industrial Zone Management Ltd","Priority list: Rs 40.5 bn"],
+["Sisneri Bulk Drinking Water","Water & waste",33,"Pitched",0,"Kathmandu Valley Water Supply Management Board","Reported as Rs 33–41 bn; lower figure used"],
+["Mustang Integrated Apple Farming and Processing","Agriculture",30,"Pitched",1,"Gandaki Province Ministry of Agriculture",""],
+["Khaptad Integrated Ecotourism","Tourism",27,"Pitched",1,"Tourism Development Committee",""],
+["Bheri transmission line","Transmission",25,"Pitched",1,"","Only on the 22-project priority list"],
+["Karnali HVAC transmission line","Transmission",25,"Pitched",1,"","Only on the 22-project priority list"],
+["Trishuli–Thok Drinking Water","Water & waste",24.86,"Pitched",0,"Dept. of Water Supply and Sewerage Management",""],
+["400-kV transmission line","Transmission",23.75,"Pitched",0,"National Transmission Grid Co. Ltd","Cost approximate; may be the same as the Bheri or Karnali line"],
+["Naubasta Industrial Park","Industry & mining",10,"Pitched",1,"Industrial Zone Management Ltd",""],
+["Daunne tunnel route","Roads & tunnels",10,"Pitched",1,"Department of Roads","Priority list: Rs 10.8 bn"],
+["Daiji Industrial Area and Industrial Zone","Industry & mining",7.44,"Pitched",0,"Industrial Zone Management Ltd",""],
+["Dharan–Leuti tunnel route","Roads & tunnels",6,"Pitched",1,"Department of Roads","Priority list: Rs 6.75 bn"],
+["Kechana–Kawal Park","Tourism",5,"Pitched",0,"Koshi Province Investment Authority",""],
+["Laligurans Park","Tourism",4.65,"Pitched",0,"Dept. of Urban Development and Building Construction",""],
+["Mahadevkhola Drinking Water","Water & waste",3.62,"Pitched",0,"Dept. of Water Supply and Sewerage Management",""],
+["Bhairahawa–Butwal Logistic Hub","Logistics",1.9,"Pitched",0,"Dept. of Urban Development and Building Construction","Reported as Rs 1.9–3 bn; lower figure used"],
+["Balawa Agriculture Processing Centre","Agriculture",0.6,"Pitched",0,"Dept. of Urban Development and Building Construction",""],
+["Tribeni–Balmiki Skywalk","Tourism",0.5,"Pitched",0,"Dept. of Urban Development and Building Construction","Sources differ on whether Rs 0.5 bn is this or the Trans-Himalaya project"],
+["Trans-Himalaya Trail Settlement","Tourism",null,"Pitched",0,"Dept. of Urban Development and Building Construction","Cost unclear"],
+["East–West Bulk Drinking Water Pipeline (Phases 1–2)","Water & waste",null,"Pitched",0,"Dept. of Water Supply and Sewerage Management","Cost not reported"],
+["Janakpurdham Cluster Integrated Garbage Management","Water & waste",null,"Pitched",0,"Dept. of Urban Development and Building Construction","Cost not reported"],
+["Birat Palace Tourism","Tourism",null,"Pitched",0,"Koshi Province Investment Authority","Cost not reported"],
+["Koshi Science City","Science & education",null,"Pitched",0,"Koshi Province Investment Authority","Cost not reported"],
+["Green Data Center","Urban & IT",null,"MoU signed",0,"Investment Board Nepal / Nisla AI","MoU signed at summit for USD 2.5 bn; unclear if one of the 47"],
+["Champadevi Cable Car and Eco-Tourism","Tourism",null,"MoU signed",0,"Champadevi Eco-Friendly Co. / Doppelmayr","MoU signed at summit, about USD 67 m"],
+["Rautabaruwa Business Complex and Bus Park, Udayapur","Urban & IT",null,"MoU signed",0,"Koshi Province Investment Authority / Rautabaruwa Holdings","MoU signed at summit; amount not stated"]
+].map(r=>({name:r[0],sector:r[1],cost:r[2],status:r[3],prio:!!r[4],by:r[5],note:r[6]}));
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n==null?"—":n.toLocaleString("en-US",{maximumFractionDigits:2});
+const sectors=[...new Set(P.map(p=>p.sector))].sort();
+sectors.forEach(s=>$("#sector").insertAdjacentHTML("beforeend",`<option>${esc(s)}</option>`));
+let sortK="cost",sortDir=-1;
+const st=()=>({q:$("#q").value.trim().toLowerCase(),sector:$("#sector").value,prio:$("#prio").checked,mou:$("#mou").checked});
+
+function pass(p,s,ignoreSector){
+  if(s.q&&!(p.name+" "+p.by+" "+p.note).toLowerCase().includes(s.q))return false;
+  if(!ignoreSector&&s.sector&&p.sector!==s.sector)return false;
+  if(s.prio&&!p.prio)return false;
+  if(s.mou&&p.status!=="MoU signed")return false;
+  return true;
+}
+const tip=$("#tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.style.display="none"}
+
+function bars(el,rows,{selected,onClick}={}){
+  const max=Math.max(1,...rows.map(r=>r.v));
+  el.innerHTML=rows.length?"":'<p class="meta">No costed projects match these filters.</p>';
+  rows.forEach(r=>{
+    const d=document.createElement("div");
+    d.className="row"+(selected&&r.k!==selected?" dim":"")+(selected===r.k?" sel":"");
+    d.innerHTML=`<span class="lbl" title="${esc(r.k)}">${esc(r.k)}</span><span class="track"><span class="fill" style="width:${(r.v/max*100).toFixed(2)}%;display:block"></span></span><span class="val">${fmt(r.v)}</span>`;
+    d.addEventListener("mousemove",e=>showTip(e,r.tip));d.addEventListener("mouseleave",hideTip);
+    if(onClick){d.tabIndex=0;d.setAttribute("role","button");d.addEventListener("click",()=>onClick(r.k));d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onClick(r.k)}})}
+    el.appendChild(d);
+  });
+}
+
+function render(){
+  const s=st(),rows=P.filter(p=>pass(p,s)),costed=rows.filter(p=>p.cost!=null);
+  const total=costed.reduce((a,p)=>a+p.cost,0);
+  $("#kpis").innerHTML=[
+    ["47","projects pitched (official count)"],
+    [rows.length,"projects in this view"],
+    ["Rs "+fmt(Math.round(total))+" bn","stated cost in this view"],
+    [rows.filter(p=>p.prio).length,"on the 22-project priority list"],
+    ["105","expressions of interest, across 28 projects"],
+    ["5","MoUs signed at the summit"]
+  ].map(([b,t])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+
+  const bySec={};P.filter(p=>pass(p,s,true)&&p.cost!=null).forEach(p=>{(bySec[p.sector]=bySec[p.sector]||{v:0,n:0});bySec[p.sector].v+=p.cost;bySec[p.sector].n++});
+  const secTotal=Object.values(bySec).reduce((a,b)=>a+b.v,0)||1;
+  bars($("#bySector"),Object.entries(bySec).sort((a,b)=>b[1].v-a[1].v).map(([k,o])=>({k,v:o.v,tip:`<b>${esc(k)}</b><br>Rs ${fmt(o.v)} bn · ${o.n} costed project${o.n>1?"s":""}<br>${(o.v/secTotal*100).toFixed(1)}% of stated cost`})),
+    {selected:s.sector,onClick:k=>{$("#sector").value=$("#sector").value===k?"":k;render()}});
+  bars($("#byProject"),costed.slice().sort((a,b)=>b.cost-a.cost).slice(0,10).map(p=>({k:p.name,v:p.cost,tip:`<b>${esc(p.name)}</b><br>${esc(p.sector)} · Rs ${fmt(p.cost)} bn${p.by?"<br>"+esc(p.by):""}${p.prio?"<br>On the priority-22 list":""}`})));
+
+  const sorted=rows.slice().sort((a,b)=>{let x=a[sortK],y=b[sortK];
+    if(sortK==="cost"){if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*sortDir}
+    if(sortK==="prio")return (y-x)*sortDir*-1;
+    return String(x).localeCompare(String(y))*sortDir});
+  $("#tbl tbody").innerHTML=sorted.map(p=>`<tr><td class="name">${esc(p.name)}</td><td>${esc(p.sector)}</td><td class="num">${fmt(p.cost)}</td><td><span class="pill ${p.status==="MoU signed"?"MoU":"Pitched"}">${esc(p.status)}</span></td><td>${p.prio?'<span class="star" aria-label="Yes">★</span>':""}</td><td>${esc(p.by||"Not named")}</td><td class="note">${esc(p.note)}</td></tr>`).join("");
+  $("#count").textContent=`Showing ${rows.length} of ${P.length} projects`+(rows.length-costed.length?` (${rows.length-costed.length} with no reported cost)`:"")+".";
+  document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
+}
+document.querySelectorAll("#tbl th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;if(k===sortK)sortDir*=-1;else{sortK=k;sortDir=k==="cost"||k==="prio"?-1:1}render()}));
+["#q","#sector","#prio","#mou"].forEach(id=>$(id).addEventListener("input",render));
+$("#reset").addEventListener("click",()=>{$("#q").value="";$("#sector").value="";$("#prio").checked=false;$("#mou").checked=false;render()});
+render();
+</script>
+</body></html>

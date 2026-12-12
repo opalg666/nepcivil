@@ -169,6 +169,7 @@ for f in glob.glob(os.path.join(ROOT, "p", "*.html")):
     if f not in keep: os.remove(f)
 
 urls = [(BASE, latest)] + [(f"{BASE}p/{p['slug']}.html", p.get("date") or "2026-12-12") for p in posts]
+urls += [(f"{BASE}summit-2026/", "2026-12-12")]  # standalone dashboard page, not generated
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
