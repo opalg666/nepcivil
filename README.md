@@ -26,7 +26,7 @@ Engineering news and explainers from Nepal. A static site, ready for GitHub Page
 ## Before applying for AdSense
 
 - **Use your own domain.** AdSense needs a domain you own, such as `nirmandiary.com`, not a `github.io` address. Buy one from any registrar, then in **Settings → Pages → Custom domain** enter it and follow GitHub's DNS instructions. Tick **Enforce HTTPS** once it's available.
-- **Update the URLs.** `sitemap.xml`, `robots.txt` and the canonical links in each page currently use `https://opalg666.github.io/nepcivil/`. Regenerate them with your real address (ask Claude, or run `python3 build_site.py https://www.yourdomain.com/`).
+- **Update the URLs.** `sitemap.xml`, `robots.txt` and the canonical links in each page currently use `https://opalg666.github.io/nepcivil/`. Regenerate them with your real address (ask Claude, or change `BASE` at the top of `tools/build.py`).
 - **Submit the sitemap** in Google Search Console.
 - **After approval:** paste the AdSense `<script>` tag into the `<head>` of `index.html` and each page in `p/`, replace the grey "Advertisement" boxes with ad units, and add an `ads.txt` file at the root with the line Google gives you.
 
