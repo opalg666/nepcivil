@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirman Diary</title>
+<meta name="claude:search" content="An engineering blog and vlog website focused on Nepal, with a front page that leads with recent engineering news and achievements from Nepal. Readers browse a news pulse, read daily articles and a library of 100 explainers, find engineering and construction career openings and salary guides, see what the engineering community is discussing, and read privacy and terms pages. Ad slots are laid out for Google AdSense. It looks like an illustrated magazine with a Himalayan hydropower and tunnel scene in Nepal flag blue and crimson.">
+<meta name="description" content="Nirman Diary: engineering news from Nepal, daily articles on hydropower, tunnels, roads, structures and construction careers.">
+<!--
+  GOOGLE ADSENSE SETUP (do this once the site is on your own domain):
+  1. Paste your AdSense <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX"> tag here in <head>.
+  2. Replace each <div class="ad" ...> placeholder with an <ins class="adsbygoogle" data-ad-client="ca-pub-XXXX" data-ad-slot="YOUR_SLOT_ID"> unit of the size shown.
+  3. Upload ads.txt to your domain root with the line Google gives you.
+  4. Turn on a Google-certified consent banner (CMP) for EEA/UK visitors in AdSense > Privacy & messaging.
+-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Nirman Diary","description":"Engineering news and explainers from Nepal","inLanguage":"en","email":"dairynirman@gmail.com"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#111827,#e8ecf3);--mute:light-dark(#4b5563,#a3adbf);--blue:light-dark(#0a3a8c,#8fb0ff);--deep:#0a2a63;--red:light-dark(#c8102e,#ff6b7d);--soft:light-dark(#eef2f8,#131d31);--rule:light-dark(#d8dee8,#25314a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,nav,button,input,.meta,.tag{font-family:Archivo,system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0}
+a{color:var(--blue)}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red)}
+.meta{font-size:13px;color:var(--mute)}
+button,.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ad{display:grid;place-items:center;margin:0 auto;max-width:100%;border:1px dashed var(--rule);border-radius:6px;background:var(--soft);color:var(--mute);font:500 13px Archivo,sans-serif;text-align:center;padding:8px}
+.ad::before{content:"Advertisement";display:block;font-size:12px;margin-bottom:4px}
+.ad.lb{width:728px;min-height:90px}.ad.rect{width:336px;min-height:280px}.ad.feed{width:100%;min-height:120px}
+.adrow{padding:16px max(16px,4vw)}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink);font:800 22px Archivo,sans-serif}
+.logo b{color:var(--red);font-weight:800}
+.logo .nm{font:inherit;color:inherit}.logo .dv{font:500 15px Archivo,sans-serif;color:var(--mute)}
+header nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+header nav a{flex:none;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px}
+header nav a:hover{background:var(--soft)}
+.date{font:500 13px Archivo,sans-serif;color:var(--mute)}
+@media(max-width:700px){header nav{margin-left:0;width:100%;padding-bottom:6px}.date{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home"><span class="nm">Nirman<b>.</b>Diary</span><span class="dv">निर्माण</span></a>
+    <span class="date" id="today-date"></span>
+    <nav aria-label="Main">
+      <a href="#pulse">Nepal pulse</a>
+      <a href="#today">Today</a>
+      <a href="#careers">Careers</a>
+      <a href="#community">Community</a>
+      <a href="#archive">Library</a>
+      <a href="#vlog">Vlog</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<div class="adrow" aria-label="Advertisement"><div class="ad lb">Leaderboard 728 × 90 · responsive</div></div>
+<main id="home-view">
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(28px,4vw,56px)}
+.hero .tag{color:#ffb3bd}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;margin:10px 0 14px}
+.hero p{font-size:17px;max-width:62ch;color:#dbe4f5;margin:0 0 18px}
+.hero .meta{color:#b9c7e3}
+.hero .btn{background:#c8102e;border-color:#c8102e;color:#fff}
+.hero .btn.ghost{background:transparent;border-color:#5f7bb4}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.hero svg{width:100%;height:auto;display:block;border-radius:10px}
+.hero svg text{font:600 13px Archivo,sans-serif;fill:#0a2a63}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}}
+.hero figure{margin:0}
+</style>
+<section class="hero" id="lead" aria-label="Lead story from Nepal">
+  <div class="wrap">
+    <div>
+      <!--@@LEAD@@-->
+      <div class="acts">
+        <a class="btn" href="p/@@LEADSLUG@@.html">Read our take</a>
+        <a class="btn ghost" href="#pulse">All Nepal news</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 800 460" role="img" aria-label="Illustration of a Himalayan valley with a hydropower dam, a suspension bridge, a transmission line and a road tunnel portal">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ff"/><stop offset="1" stop-color="#fbe7d6"/></linearGradient>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7dd8"/><stop offset="1" stop-color="#1c4fa0"/></linearGradient>
+          <linearGradient id="conc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9dde4"/><stop offset="1" stop-color="#a9b1be"/></linearGradient>
+        </defs>
+        <rect width="800" height="460" fill="url(#sky)"/>
+        <circle cx="640" cy="80" r="34" fill="#fff4dc"/>
+        <!-- far range -->
+        <path d="M0 230 L90 120 L150 170 L250 70 L330 150 L420 60 L520 160 L600 100 L700 170 L800 110 V300 H0Z" fill="#a9bde3"/>
+        <path d="M250 70 L278 100 L262 98 L250 112 L236 96 L222 104Z M420 60 L452 96 L432 92 L420 108 L404 92 L392 98Z M600 100 L624 126 L606 124 L598 134 L586 122Z" fill="#fff"/>
+        <!-- mid range -->
+        <path d="M0 290 L120 190 L210 250 L300 180 L380 260 L470 200 L560 270 L680 190 L800 250 V340 H0Z" fill="#6f8cc4"/>
+        <path d="M300 180 L380 260 L300 230Z M680 190 L800 250 L700 240Z" fill="#56719f"/>
+        <!-- reservoir -->
+        <path d="M60 330 Q200 300 330 318 L330 360 Q190 372 60 360Z" fill="url(#water)"/>
+        <!-- dam -->
+        <path d="M322 300 L360 300 L378 392 L310 392Z" fill="url(#conc)"/>
+        <path d="M322 300 L360 300 L363 312 L320 312Z" fill="#eef1f5"/>
+        <rect x="330" y="322" width="8" height="40" fill="#7b8595"/><rect x="344" y="322" width="8" height="40" fill="#7b8595"/>
+        <!-- near hills -->
+        <path d="M0 380 Q120 340 260 372 Q330 388 380 392 Q520 360 640 380 Q720 392 800 370 V460 H0Z" fill="#2f5f3a"/>
+        <path d="M0 410 Q160 380 330 410 Q520 440 800 400 V460 H0Z" fill="#244b2e"/>
+        <!-- river below dam -->
+        <path d="M372 392 Q420 410 470 404 Q540 396 600 420 L590 432 Q530 412 466 418 Q410 424 366 404Z" fill="#3b7dd8"/>
+        <!-- suspension bridge -->
+        <line x1="430" y1="356" x2="430" y2="404" stroke="#7a3b1e" stroke-width="5"/>
+        <line x1="560" y1="350" x2="560" y2="404" stroke="#7a3b1e" stroke-width="5"/>
+        <path d="M430 358 Q495 400 560 352" fill="none" stroke="#33363d" stroke-width="2.5"/>
+        <path d="M430 398 Q495 410 560 396" fill="none" stroke="#c8102e" stroke-width="4"/>
+        <g stroke="#33363d" stroke-width="1">
+          <line x1="450" y1="370" x2="450" y2="402"/><line x1="470" y1="378" x2="470" y2="405"/><line x1="495" y1="381" x2="495" y2="406"/><line x1="520" y1="378" x2="520" y2="404"/><line x1="540" y1="368" x2="540" y2="400"/>
+        </g>
+        <!-- transmission tower -->
+        <g stroke="#3a3f4a" stroke-width="2.5" fill="none">
+          <path d="M690 380 L708 260 L726 380 M696 340 L720 340 M700 310 L716 310 M690 380 L720 340 M726 380 L696 340"/>
+          <path d="M688 276 L728 276 M694 292 L722 292"/>
+        </g>
+        <path d="M688 276 Q600 300 520 240 M728 276 Q770 290 800 280" fill="none" stroke="#3a3f4a" stroke-width="1.2"/>
+        <!-- tunnel portal and road -->
+        <path d="M720 460 L742 404 Q760 384 778 404 L800 440 V460Z" fill="#6b6f78"/>
+        <path d="M746 410 Q760 392 774 410 L774 440 L746 440Z" fill="#14161b"/>
+        <path d="M600 460 Q680 446 748 440 L774 440 Q700 452 640 460Z" fill="#3d4048"/>
+        <path d="M640 456 Q700 448 760 441" stroke="#ffd35a" stroke-width="2" stroke-dasharray="8 7" fill="none"/>
+        <!-- labels -->
+        <g>
+          <rect x="250" y="262" width="132" height="24" rx="4" fill="#fff"/><text x="260" y="279">Dam &amp; headworks</text>
+          <rect x="420" y="320" width="150" height="24" rx="4" fill="#fff"/><text x="430" y="337">Suspension bridge</text>
+          <rect x="610" y="226" width="110" height="24" rx="4" fill="#fff"/><text x="620" y="243">220 kV line</text>
+          <rect x="650" y="366" width="104" height="24" rx="4" fill="#fff"/><text x="660" y="383">Road tunnel</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<style>
+.ticker{background:#c8102e;color:#fff;overflow:hidden}
+.ticker .row{display:flex;gap:40px;white-space:nowrap;padding:10px 0;font:600 14px Archivo,sans-serif;animation:tick 60s linear infinite;width:max-content}
+.ticker .row span b{opacity:.8;font-weight:500;margin-right:8px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker:hover .row{animation-play-state:paused}
+</style>
+<div class="ticker" aria-label="Latest Nepal engineering headlines"><div class="row" id="ticker"></div></div>
+
+<style>
+#pulse h2,#today h2,#vlog h2,#archive h2,#about h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:8px}
+.lede{color:var(--mute);max-width:66ch;margin:0 0 24px}
+.pulse{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.pulse ol{list-style:none;margin:0;padding:0}
+.pulse li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--rule)}
+.pulse li:first-child{border-top:0}
+.pulse .d{font:800 15px/1.2 Archivo,sans-serif;color:var(--blue)}
+.pulse .d small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.pulse h3{font-size:19px;font-weight:700;margin:2px 0 4px}
+.pulse p{margin:0 0 4px;font-size:16px}
+.pulse aside{background:var(--soft);border-radius:10px;padding:22px}
+.pulse aside h3{font-size:20px;margin-bottom:14px}
+.figs{display:grid;gap:16px}
+.fig b{display:block;font:800 clamp(28px,3vw,38px)/1 Archivo,sans-serif;color:var(--red)}
+.fig span{font-size:15px}
+.bars{margin-top:22px}
+.bars h4{font-size:15px;margin:0 0 10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font:500 14px Archivo,sans-serif;margin-bottom:8px}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--blue)}
+@media(max-width:860px){.pulse{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.pulse li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" id="pulse">
+  <div class="wrap">
+    <span class="tag">Front page, always</span>
+    <h2>Nepal engineering pulse</h2>
+    <p class="lede">The newest engineering achievements and project news from Nepal, refreshed each morning before the day's posts go up. Every item links to the report it came from.</p>
+    <div class="pulse">
+      <ol id="pulse-list"></ol>
+      <aside aria-label="Key figures">
+        <h3>Numbers worth knowing</h3>
+        <div class="figs">
+          <div class="fig"><b>47</b><span>projects pitched to investors at the 2026 Infrastructure Summit</span></div>
+          <div class="fig"><b>2.688 km</b><span>Nagdhunga, Nepal's first modern road tunnel, open since 27 July</span></div>
+          <div class="fig"><b>216 MW</b><span>Upper Trishuli-1, the largest FDI hydro scheme, targeted for December 2026</span></div>
+          <div class="fig"><b>16,426 MW</b><span>of hydro projects were waiting on power purchase agreements in July</span></div>
+        </div>
+        <div class="bars">
+          <h4>Physical progress, latest reported</h4>
+          <div id="bars"></div>
+          <p class="meta">Figures as last reported by each project office in Nepali media; dates shown beside each bar.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+#today{background:var(--soft)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--bg);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--rule)}
+.card:hover h3{color:var(--blue)}
+.card .art{height:150px;display:block}
+.card .in{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:21px;font-weight:700}
+.card p{margin:0;font-size:16px}
+.card .meta{margin-top:auto}
+.sched{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 22px}
+.sched span{font:600 14px Archivo,sans-serif;background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:6px 12px}
+.sched span.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+@media(max-width:900px){.posts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="today">
+  <div class="wrap">
+    <span class="tag" id="today-tag">Today</span>
+    <h2>Today's posts</h2>
+    <p class="lede">Two to three new pieces every day: one on the news, one that explains the engineering underneath it, and one that asks what it means for the people who build and use it.</p>
+    <div class="sched" id="sched"></div>
+    <div class="posts" id="today-posts"></div>
+  </div>
+</section>
+
+<div class="adrow"><div class="ad feed">In-feed ad · responsive</div></div>
+
+<style>
+#careers{background:var(--deep);color:#fff}
+#careers .lede{color:#cfd9ee}
+#careers .tag{color:#ffb3bd}
+#careers h2{color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.jobs{display:grid;gap:12px}
+.job{background:#fff;color:#111827;border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.job h3{font-size:18px}
+.job p{margin:0;font-size:15px;color:#374151;grid-column:1}
+.job .who{font:600 13px Archivo,sans-serif;color:#0a3a8c}
+.job a.btn{grid-row:1/span 3;grid-column:2;background:#c8102e;border-color:#c8102e;color:#fff}
+@media(max-width:560px){.job{grid-template-columns:minmax(0,1fr)}.job a.btn{grid-row:auto;grid-column:1;justify-self:start}}
+.sal{background:#0e3680;border-radius:10px;padding:20px}
+.sal h3{font-size:19px;margin-bottom:12px}
+.sal .bar span{color:#fff}.sal .bar i{background:#ff8a99}
+.sal .bar{grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.5em}
+.boards{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.boards a{font:600 14px Archivo,sans-serif;color:#fff;border:1px solid #5f7bb4;border-radius:999px;padding:8px 14px;text-decoration:none}
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.paths a{background:#0e3680;color:#fff;text-decoration:none;border-radius:10px;padding:16px}
+.paths a b{display:block;font:700 17px/1.25 Archivo,sans-serif;margin-bottom:4px}
+.paths a span{font-size:14px;color:#cfd9ee}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.paths{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="careers">
+  <div class="wrap">
+    <span class="tag">Careers</span>
+    <h2>Career opportunities in engineering &amp; construction</h2>
+    <p class="lede">Open recruitments, where to find private-sector jobs, and what the work pays. Public notices close quickly, so always confirm the deadline on the official site before applying.</p>
+    <div class="cgrid">
+      <div class="jobs" id="jobs"></div>
+      <aside class="sal" aria-label="Salary guide">
+        <h3>What civil engineers earn in Nepal, about</h3>
+        <div id="sal"></div>
+        <p class="meta" style="color:#b9c7e3">Monthly figures, NPR, from salary surveys and job ads. Private pay varies widely by employer and project.</p>
+        <h3 style="margin-top:18px">Job boards to check weekly</h3>
+        <div class="boards" id="boards"></div>
+      </aside>
+    </div>
+    <div class="paths" id="paths"></div>
+  </div>
+</section>
+
+<style>
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.topic{border-top:4px solid var(--blue);padding-top:14px}
+.topic.hot{border-color:var(--red)}
+.topic h3{font-size:20px;margin-bottom:6px}
+.topic .q{font:700 15px Archivo,sans-serif;color:var(--red);margin:0 0 6px}
+.topic p{margin:0 0 8px;font-size:16px}
+.topic .stat{font:800 28px/1 Archivo,sans-serif;color:var(--blue);margin:6px 0}
+.topic ul{margin:0;padding-left:18px;font-size:14px}
+@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.topics{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="community">
+  <div class="wrap">
+    <span class="tag">Community</span>
+    <h2>What Nepal's engineers are talking about</h2>
+    <p class="lede">The debates that keep coming up among engineers, contractors and students: in professional bodies, on campus, and in the news. Each topic links to the reports behind it, and we refresh this section weekly.</p>
+    <div class="topics" id="topics"></div>
+  </div>
+</section>
+
+<style>
+.vlogs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ep{border-radius:10px;overflow:hidden;background:var(--deep);color:#fff}
+.ep .th{position:relative;aspect-ratio:16/9;background:#0e3680;display:grid;place-items:center}
+.ep .th svg{position:absolute;inset:0;width:100%;height:100%}
+.ep .play{position:relative;width:58px;height:58px;border-radius:50%;background:#c8102e;display:grid;place-items:center}
+.ep .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.ep .in{padding:16px 18px 20px}
+.ep h3{font-size:19px;margin-bottom:6px}
+.ep p{margin:0;color:#cfd9ee;font-size:15px}
+.ep .meta{color:#b9c7e3;margin-top:8px}
+@media(max-width:900px){.vlogs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="vlog">
+  <div class="wrap">
+    <span class="tag">Vlog</span>
+    <h2>On site, on camera</h2>
+    <p class="lede">Each week one written story becomes a short video: a walk through the site, the drawings, and the one design decision that made the difference.</p>
+    <div class="vlogs" id="vlogs"></div>
+    <p class="meta" style="margin-top:14px">Planned episodes, shown as placeholders until the videos are uploaded.</p>
+  </div>
+</section>
+
+<style>
+#archive .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+#q{font:16px Archivo,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 240px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:2px solid var(--ink)}
+.lib a{display:block;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.lib a b{display:block;font:700 17px/1.3 Archivo,sans-serif;margin:4px 0}
+.lib a:hover b{color:var(--blue)}
+.lib a span.d{display:block;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lib{grid-template-columns:minmax(0,1fr)}}
+.pager{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.pager button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<section class="band" id="archive">
+  <div class="wrap">
+    <span class="tag">Library</span>
+    <h2>Every post, searchable</h2>
+    <p class="lede">Daily news analysis plus the explainer library: hydropower, tunnels, structures, materials, construction management and careers.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search posts, projects, topics" aria-label="Search posts">
+      <div class="chips" id="chips"></div>
+    </div>
+    <p class="meta" id="count">Loading the library…</p>
+    <div class="lib" id="arch"></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</section>
+
+<style>
+#about{background:var(--deep);color:#fff}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px}
+#about p{color:#dbe4f5;max-width:62ch}
+#about .tag{color:#ffb3bd}
+#about ul{margin:0;padding-left:18px;color:#dbe4f5}
+#about li{margin-bottom:8px}
+#about h3{font-size:20px;margin-bottom:10px}
+@media(max-width:800px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+  <div class="wrap">
+    <div>
+      <span class="tag">About</span>
+      <h2>Engineering stories, written by people who read drawings</h2>
+      <p>Nirman Diary covers how Nepal gets built: the hydropower schemes in its river gorges, the tunnels under its ridgelines, the bridges that wash out and come back stronger. We write for working engineers, students, and anyone who has ever wondered why the road to their village took nine years.</p>
+      <p>The front page always leads with Nepal. Global engineering stories appear when they teach something useful for building here.</p>
+    </div>
+    <div>
+      <h3>How we write</h3>
+      <ul>
+        <li>Every fact links back to the report it came from.</li>
+        <li>Progress figures carry the date they were reported, because they go stale fast.</li>
+        <li>When a deadline is a target and not a done deal, we say so.</li>
+        <li>Corrections go at the top of the post, not hidden at the bottom.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#post-view{display:none}
+#post-view.on{display:block}
+body.reading #home-view{display:none}
+.phead{background:var(--deep);color:#fff}
+.phead .wrap{max-width:820px;padding-block:clamp(28px,5vw,56px)}
+.phead .tag{color:#ffb3bd}
+.phead h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin:10px 0 14px}
+.phead p{color:#dbe4f5;font-size:18px;margin:0 0 12px}
+.phead .meta{color:#b9c7e3}
+.phead .btn{background:transparent;color:#fff;border-color:#5f7bb4;margin-bottom:18px}
+.body{max-width:820px;margin:0 auto;padding:32px max(16px,4vw) 56px;font-size:17px}
+.body p{max-width:68ch}
+.body h2{font-size:26px;font-weight:800;margin:34px 0 10px}
+.body blockquote{margin:24px 0;padding:6px 0 6px 18px;border-left:4px solid var(--red);font-size:19px;font-style:italic}
+.body .box{background:var(--soft);border-radius:10px;padding:18px 20px;margin:24px 0}
+.body .box h3{font-size:17px;margin-bottom:8px}
+.body .box ul{margin:0;padding-left:18px}
+.src{border-top:1px solid var(--rule);margin-top:36px;padding-top:16px;font-size:15px}
+.src ul{padding-left:18px}
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:700px){.next{grid-template-columns:minmax(0,1fr)}}
+</style>
+<article id="post-view" aria-live="polite"></article>
+
+<style>
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px;font:500 14px Archivo,sans-serif;color:var(--mute)}
+footer a{color:var(--mute)}
+</style>
+<div class="adrow"><div class="ad lb">Footer leaderboard 728 × 90 · responsive</div></div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nirman Diary · Engineering from Nepal, two to three posts a day</span>
+    <span><a href="#about">About</a> · <a href="#contact">Contact</a> (dairynirman@gmail.com) · <a href="#privacy">Privacy policy</a> · <a href="#terms">Terms</a> · <a href="#disclaimer">Disclaimer</a></span>
+  </div>
+</footer>
+
+<style>
+#consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9;max-width:760px;margin:0 auto;background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 30px rgb(0 0 0/.18);padding:16px 18px;display:none;gap:12px;align-items:center;flex-wrap:wrap}
+#consent.on{display:flex}
+#consent p{margin:0;flex:1 1 320px;font-size:15px}
+#consent .btn.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+</style>
+<div id="consent" role="dialog" aria-label="Cookie notice">
+  <p>We use cookies to run this site and, once ads are live, Google may use cookies to show and measure ads. See our <a href="#privacy">privacy policy</a>.</p>
+  <button class="btn ok" type="button" id="c-ok">Accept</button>
+  <button class="btn" type="button" id="c-no">Essential only</button>
+</div>
+
+<template id="tpl-privacy">
+<h2>Who we are</h2><p>Nirman Diary is an independent engineering blog about Nepal. This policy explains what information is collected when you visit, and how it is used.</p>
+<h2>Information we collect</h2><p>We do not ask you to create an account. Like most websites, our hosting provider may log basic technical information such as your IP address, browser type and the pages you visit. Your browser may store small preferences, such as your cookie choice and the library filter you last used.</p>
+<h2>Cookies and advertising</h2><p>This site plans to use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the internet.</p><p>You can opt out of personalised advertising by visiting Google's <a href="https://adssettings.google.com">Ads Settings</a>, and learn more at <a href="https://policies.google.com/technologies/ads">How Google uses information from sites that use its services</a>. Visitors in the EEA, UK and Switzerland will be asked for consent through a certified consent tool before personalised ads are shown.</p>
+<h2>Analytics</h2><p>If we add analytics, we will update this page to name the service and what it collects.</p>
+<h2>Your choices</h2><p>You can clear cookies in your browser at any time, and choose "Essential only" in our cookie notice.</p>
+<h2>Children</h2><p>This site is written for adults and students in higher education. We do not knowingly collect information from children.</p>
+<h2>Changes</h2><p>We will post any changes here with a new date.</p><p class="meta">Last updated 12 December 2026.</p>
+</template>
+<template id="tpl-terms">
+<h2>Using this site</h2><p>You may read, share links to and quote short extracts from Nirman Diary with credit and a link back. Please don't republish whole articles without permission.</p>
+<h2>Accuracy</h2><p>We check facts against the sources we link, but projects change quickly and reports can be wrong. Progress figures and deadlines are given as reported on the date shown.</p>
+<h2>External links</h2><p>We link to news sites, government notices and job boards. We are not responsible for their content or for changes to vacancies after we list them.</p>
+<h2>Advertising</h2><p>Ads are provided by third parties and do not mean we endorse the advertiser.</p>
+<p class="meta">Last updated 12 December 2026.</p>
+</template>
+<template id="tpl-disclaimer">
+<h2>Not professional advice</h2><p>Articles on Nirman Diary explain engineering ideas in general terms. They are not a substitute for design by a qualified, registered engineer, or for the codes and standards that apply to your project.</p>
+<h2>Job listings</h2><p>Career listings summarise public notices. Always read the official notice, and never pay an agent to apply for a government post.</p>
+<h2>Corrections</h2><p>If you spot an error, tell us through the contact page. Corrections are added at the top of the article.</p>
+<p class="meta">Last updated 12 December 2026.</p>
+</template>
+<template id="tpl-contact">
+<h2>Get in touch</h2><p>Story tips, corrections, guest posts and partnership enquiries are welcome.</p>
+<div class="box"><h3>Email</h3><p><a href="mailto:dairynirman@gmail.com">dairynirman@gmail.com</a></p><p class="meta">We aim to reply within a few working days.</p></div>
+<h2>Write for us</h2><p>We publish engineers' first-hand accounts of Nepali projects. Send a short pitch: the project, your role, and the one lesson you'd share.</p>
+</template>
+<template id="tpl-about">
+<p>Nirman Diary covers how Nepal gets built: hydropower, tunnels, roads, bridges, buildings and the people who design and build them. The front page always leads with Nepal; the library explains the engineering underneath the news; the careers section helps engineers find work.</p>
+<p>Every news fact links to its source, progress figures carry their date, and targets are labelled as targets.</p>
+</template>
+
+<script>
+{
+/* ============================================================
+   CONTENT. To publish tomorrow's posts, add objects to POSTS
+   (newest date first is not required) and items to PULSE.
+   Body uses simple HTML: <p>, <h2>, <blockquote>, <div class="box">.
+   ============================================================ */
+const PULSE=/*@@PULSE@@*/[];
+const BARS=[
+ {n:"Upper Trishuli-1",v:82,when:"May 2026"},
+ {n:"Siddhababa Tunnel",v:69.7,when:"latest"},
+ {n:"Fast Track",v:50,when:"Nov 2026"}
+];
+const ART={
+ summit:`<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#0a3a8c"/><g fill="#c8102e"><rect x="40" y="90" width="26" height="60"/><rect x="76" y="70" width="26" height="80"/><rect x="112" y="50" width="26" height="100"/></g><g fill="#fff"><rect x="190" y="40" width="170" height="10" rx="3"/><rect x="190" y="62" width="130" height="10" rx="3" opacity=".7"/><rect x="190" y="84" width="150" height="10" rx="3" opacity=".5"/></g><path d="M0 150 L60 120 L110 135 L170 105 L230 130 L300 100 L400 128 V150Z" fill="#082c6b"/></svg>`,
+ tunnel:`<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#cfe0ff"/><path d="M0 150 L0 70 L120 20 L260 60 L400 30 V150Z" fill="#6f8cc4"/><path d="M150 150 L150 95 Q200 40 250 95 L250 150Z" fill="#8b919c"/><path d="M168 150 L168 100 Q200 64 232 100 L232 150Z" fill="#14161b"/><circle cx="200" cy="110" r="4" fill="#ffd35a"/><circle cx="200" cy="126" r="5" fill="#ffd35a"/><path d="M60 150 Q150 128 168 140 L232 140 Q260 128 340 150Z" fill="#3d4048"/></svg>`,
+ hydro:`<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#dfe8f7"/><path d="M0 80 L80 30 L150 70 L230 20 L320 70 L400 40 V150 H0Z" fill="#a9bde3"/><path d="M0 110 Q90 90 170 102 L170 130 Q80 138 0 132Z" fill="#3b7dd8"/><path d="M165 88 L195 88 L208 150 L155 150Z" fill="#c6ccd6"/><path d="M200 140 Q260 120 400 132 V150 H200Z" fill="#7b5b3a"/><path d="M210 128 Q280 116 400 124" stroke="#3b7dd8" stroke-width="6" fill="none"/></svg>`
+};
+ART.structural=`<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#eef2f8"/><g fill="#0a3a8c"><rect x="60" y="30" width="16" height="120"/><rect x="190" y="30" width="16" height="120"/><rect x="320" y="30" width="16" height="120"/><rect x="40" y="30" width="320" height="16"/><rect x="40" y="84" width="320" height="16"/></g><g stroke="#c8102e" stroke-width="3"><line x1="80" y1="40" x2="186" y2="40"/><line x1="210" y1="94" x2="316" y2="94"/></g></svg>`;
+ART.careers=`<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#c8102e"/><path d="M150 150 Q150 90 200 90 Q250 90 250 150Z" fill="#fff"/><circle cx="200" cy="64" r="24" fill="#fff"/><path d="M172 56 Q200 26 228 56Z" fill="#ffd35a"/><rect x="168" y="54" width="64" height="8" rx="3" fill="#ffd35a"/></svg>`;
+ART.manage=`<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#0a2a63"/><g fill="#8fb0ff"><rect x="40" y="30" width="140" height="14" rx="3"/><rect x="90" y="58" width="180" height="14" rx="3"/><rect x="160" y="86" width="120" height="14" rx="3"/></g><rect x="250" y="114" width="110" height="14" rx="3" fill="#ff6b7d"/></svg>`;
+ART.bridge=`<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#cfe0ff"/><path d="M0 150 L0 110 Q200 90 400 110 V150Z" fill="#3b7dd8"/><rect x="70" y="40" width="10" height="80" fill="#7a3b1e"/><rect x="320" y="40" width="10" height="80" fill="#7a3b1e"/><path d="M75 44 Q200 110 325 44" stroke="#33363d" stroke-width="3" fill="none"/><path d="M40 96 Q200 106 360 96" stroke="#c8102e" stroke-width="6" fill="none"/></svg>`;
+const CATART={"Hydropower":"hydro","Water & environment":"hydro","Structural":"structural","Materials":"structural","Tunnels & roads":"tunnel","Bridges":"bridge","Construction management":"manage","Careers":"careers","Policy & investment":"summit"};
+const POSTS=/*@@POSTS@@*/[];
+const JOBS=[
+ {who:"Nepal Electricity Authority",t:"Engineer, Level 7 (electrical and other groups)",s:"Permanent open-competition posts announced Kartik 2083 (early November 2026). Apply online through NEA's recruitment portal.",u:"https://www.collegenp.com/vacancy/nepal-electricity-authority-nea-vacancy-2083",go:"View notice"},
+ {who:"Alternative Energy Promotion Centre",t:"Engineer, Level 7 · 18 contract posts",s:"Contract engineering roles under notice 1/2083/84 for renewable energy programmes.",u:"https://www.collegenp.com/vacancy/aepc-vacancy-2083-engineer-contract-posts",go:"View notice"},
+ {who:"Public Service Commission",t:"Engineering Service posts across government",s:"Civil, electrical, mechanical, survey and other engineering posts. Watch weekly notices for new advertisements.",u:"https://psc.gov.np",go:"PSC website"},
+ {who:"Nepal Engineering Council",t:"Engineer licence exam",s:"A licence is required to practise after graduating. Check the exam calendar and application windows.",u:"https://nec.gov.np",go:"NEC website"},
+ {who:"Private sector",t:"Site, design and hydropower roles",s:"Hydropower developers, A-class contractors and consultancies post civil engineer openings, often asking for 1–2 years' experience plus AutoCAD and estimating skills.",u:"https://www.jobsnepal.com",go:"Browse jobs"}
+];
+const SAL=[
+ {n:"Entry level (job ads)",v:35000,l:"35k+"},
+ {n:"Mid-level, 3–5 yrs",v:60000,l:"40–80k"},
+ {n:"Site engineer, average",v:71266,l:"71k"},
+ {n:"Higher reported",v:111158,l:"111k"}
+];
+const BOARDS=[["MeroJob","https://merojob.com"],["JobsNepal","https://www.jobsnepal.com"],["KumariJob","https://www.kumarijob.com"],["NEA careers","https://career.nea.org.np"],["Lok Sewa","https://psc.gov.np"]];
+const PATHS=[
+ {b:"Structural design",s:"Seismic design under NBC 105",slug:"structural-engineer-path"},
+ {b:"Hydropower",s:"Civil, electrical, mechanical, geology",slug:"hydropower-career"},
+ {b:"Quantity surveying",s:"Cost control at home and abroad",slug:"quantity-surveying-career"},
+ {b:"Working abroad",s:"Engineers Australia, the Gulf",slug:"engineers-australia-cdr"}
+];
+const TOPICS=[
+ {hot:1,h:"Is the licence exam too tough?",q:"Pass rates are low",stat:"28.5%",p:"of candidates passed Nepal's first engineer licence exam in March 2023. Students and colleges still argue over whether the syllabus matches what is taught.",src:[["Republica","https://myrepublica.nagariknetwork.com/news/only-28-5-percent-of-examinees-pass-engineer-s-license-exam"],["CollegeNP: 2nd exam results","https://www.collegenp.com/result/nepal-engineering-council-publishes-general-engineers-exam-results"]],slug:"nec-licence-exam-guide"},
+ {hot:1,h:"Unpaid bills and stalled sites",q:"Contractors say cash flow is broken",stat:"30,000+",p:"development projects were stalled, according to the contractors' federation in February 2026. Contract terminations and material price spikes added to the strain this year.",src:[["B360","https://www.b360nepal.com/detail/27800/over-30000-development-projects-stalled-contractors-sound-alarm-over-policy-failures"],["Kathmandu Post","https://kathmandupost.com/money/2026/01/06/contractors-blast-government-over-mass-termination-of-sick-infra-projects"]],slug:"contractor-payments-cashflow"},
+ {hot:1,h:"Stay in Nepal or go abroad?",q:"The question every graduating class asks",stat:"20.6%",p:"youth unemployment in Nepal, the highest in South and Southeast Asia per World Bank data cited by the Kathmandu Post. Meanwhile Gulf openings have been narrowing.",src:[["Kathmandu Post","https://kathmandupost.com/national/2026/06/23/west-asia-conflict-slows-down-intake-of-nepalis-in-foreign-jobs"],["Kathmandu Post: Gulf jobs","https://kathmandupost.com/national/2026/09/26/gulf-job-opportunities-are-narrowing-for-nepalis"]],slug:"masters-abroad-or-home"},
+ {h:"A skills gap on site",q:"Jobless workers, yet sites can't hire",stat:"300k–500k",p:"extra workers the construction sector needs, by the contractors' federation's estimate. Returnees say skills learned abroad aren't recognised at home.",src:[["Kathmandu Post","https://kathmandupost.com/money/2026/08/16/nepal-s-labour-market-caught-between-jobless-workers-and-worker-shortages"]],slug:"lean-construction-basics"},
+ {h:"Rewriting design codes after the floods",q:"Were our bridges designed for old rivers?",stat:"Code review",p:"The Department of Roads says flood damage to bridge piers is pushing it to change its design code.",src:[["Ratopati","https://english.ratopati.com/story/82396/government-changes-road-design-code-due-to-rs-215-billion-damage-to-road-infrastructure"]],slug:"bridge-scour"},
+ {h:"What's a fair salary?",q:"Pay talk is everywhere",stat:"40–80k",p:"NPR a month is a typical range quoted for mid-level civil engineers with 3–5 years' experience. Many feel it falls short of city living costs.",src:[["KumariJob","https://www.kumarijob.com/blog/job-salary-in-nepal/salary-of-civil-engineer-in-nepal"]],slug:"engineering-salaries-nepal"}
+];
+const VLOGS=[
+ {t:"Inside Nagdhunga: how a tunnel breathes",s:"Ventilation, the escape tunnel and the RFID toll gates, explained on site.",len:"About 12 min",art:"tunnel"},
+ {t:"Reading a flood: what Rasuwagadhi left behind",s:"Sediment, scour and the debris marks that tell you how high the water went.",len:"About 15 min",art:"hydro"},
+ {t:"From poster to project: the summit's 47 pitches",s:"Which ones are shovel-ready, and which are still lines on a map.",len:"About 10 min",art:"summit"}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parse=d=>{const [y,m,da]=d.split('-').map(Number);return new Date(y,m-1,da)};
+const fmt=(d,o)=>parse(d).toLocaleDateString('en-GB',o||{day:'numeric',month:'long',year:'numeric'});
+const $=id=>document.getElementById(id);
+const now=new Date();
+const todayStr=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+let LIB=[];
+const all=()=>POSTS.concat(LIB);
+const readMin=p=>p.read||Math.max(1,Math.round((p.words||300)/200));
+
+$('today-date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+const items=PULSE.map(p=>`<span><b>${esc(fmt(p.d,{day:'numeric',month:'short'}))}</b>${esc(p.t)}</span>`).join('');
+$('ticker').innerHTML=items+items;
+$('pulse-list').innerHTML=PULSE.map(p=>`<li><div class="d">${esc(fmt(p.d,{day:'numeric',month:'short'}))}<small>${esc(parse(p.d).getFullYear())}</small></div><div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><a class="meta" href="${esc(p.u)}">${esc(p.src)}</a></div></li>`).join('');
+$('bars').innerHTML=BARS.map(b=>`<div class="bar"><span>${esc(b.n)}</span><i style="width:${b.v}%" aria-hidden="true"></i><span>${b.v}%</span></div>`).join('')+`<p class="meta">${BARS.map(b=>esc(b.n+': '+b.when)).join(' · ')}</p>`;
+
+const latest=[...new Set(POSTS.map(p=>p.date))].sort().reverse()[0];
+const todays=POSTS.filter(p=>p.date===latest).sort((a,b)=>a.time.localeCompare(b.time));
+$('today-tag').textContent=(latest===todayStr?'Today · ':'Latest · ')+fmt(latest);
+const hm=now.getHours()*60+now.getMinutes();
+$('sched').innerHTML=todays.map(p=>{const [h,m]=p.time.split(':').map(Number);const live=latest!==todayStr||hm>=h*60+m;return `<span class="${live?'on':''}">${esc(p.time)} NPT · ${live?'Published':'Scheduled'}</span>`}).join('');
+const card=p=>`<a class="card" href="#post-${esc(p.slug)}">${ART[p.art||CATART[p.cat]]||''}<div class="in"><span class="tag">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p><span class="meta">${p.date?esc(fmt(p.date))+' · ':''}${readMin(p)} min read</span></div></a>`;
+$('today-posts').innerHTML=todays.map(card).join('');
+
+$('jobs').innerHTML=JOBS.map(j=>`<div class="job"><span class="who">${esc(j.who)}</span><h3>${esc(j.t)}</h3><p>${esc(j.s)}</p><a class="btn" href="${esc(j.u)}">${esc(j.go)}</a></div>`).join('');
+const smax=Math.max(...SAL.map(x=>x.v));
+$('sal').innerHTML=SAL.map(x=>`<div class="bar"><span>${esc(x.n)}</span><i style="width:${(x.v/smax*100).toFixed(0)}%" aria-hidden="true"></i><span>${esc(x.l)}</span></div>`).join('');
+$('boards').innerHTML=BOARDS.map(b=>`<a href="${esc(b[1])}">${esc(b[0])}</a>`).join('');
+$('paths').innerHTML=PATHS.map(x=>`<a href="#post-${esc(x.slug)}"><b>${esc(x.b)}</b><span>${esc(x.s)}</span></a>`).join('');
+$('topics').innerHTML=TOPICS.map(t=>`<div class="topic${t.hot?' hot':''}"><p class="q">${esc(t.q)}</p><h3>${esc(t.h)}</h3><div class="stat">${esc(t.stat)}</div><p>${esc(t.p)}</p><ul>${t.src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}<li><a href="#post-${esc(t.slug)}">Our explainer</a></li></ul></div>`).join('');
+$('vlogs').innerHTML=VLOGS.map(v=>`<div class="ep"><div class="th">${ART[v.art]}<span class="play" aria-hidden="true"></span></div><div class="in"><h3>${esc(v.t)}</h3><p>${esc(v.s)}</p><div class="meta">${esc(v.len)} · Coming soon</div></div></div>`).join('');
+
+/* library */
+let cat='All',page=1;const PER=12;
+const q=$('q');
+try{const sv=JSON.parse(localStorage.getItem('nd-arch')||'{}');if(sv.cat)cat=sv.cat}catch(e){}
+const cats=()=>['All',...new Set(all().map(p=>p.cat))];
+const drawChips=()=>{const c=cats();if(!c.includes(cat))cat='All';$('chips').innerHTML=c.map(x=>`<button type="button" aria-pressed="${x===cat}" data-c="${esc(x)}">${esc(x)}</button>`).join('')};
+const drawArch=()=>{
+  const term=q.value.trim().toLowerCase();
+  const list=all().filter(p=>(cat==='All'||p.cat===cat)&&(!term||(p.title+' '+p.dek+' '+p.body).toLowerCase().includes(term)));
+  const pages=Math.max(1,Math.ceil(list.length/PER));if(page>pages)page=pages;
+  const slice=list.slice((page-1)*PER,page*PER);
+  $('count').textContent=`${list.length} post${list.length===1?'':'s'}${cat!=='All'?' in '+cat:''}${term?' matching "'+q.value.trim()+'"':''}`;
+  $('arch').innerHTML=slice.length?slice.map(p=>`<a href="#post-${esc(p.slug)}"><span class="tag">${esc(p.cat)}</span><b>${esc(p.title)}</b><span class="d">${esc(p.dek)}</span><span class="meta">${readMin(p)} min read</span></a>`).join(''):`<p class="empty">No posts match that search yet.</p>`;
+  $('pager').innerHTML=pages>1?`<button type="button" data-p="${page-1}" ${page===1?'disabled':''}>← Previous</button>`+Array.from({length:pages},(_,i)=>`<button type="button" data-p="${i+1}" aria-current="${i+1===page}">${i+1}</button>`).join('')+`<button type="button" data-p="${page+1}" ${page===pages?'disabled':''}>Next →</button>`:'';
+  try{localStorage.setItem('nd-arch',JSON.stringify({cat}))}catch(e){}
+};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;page=1;drawChips();drawArch()});
+$('pager').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;page=+b.dataset.p;drawArch();$('archive').scrollIntoView()});
+q.addEventListener('input',()=>{page=1;drawArch()});
+drawChips();drawArch();
+
+/* consent */
+try{if(!localStorage.getItem('nd-consent'))$('consent').classList.add('on')}catch(e){$('consent').classList.add('on')}
+const setC=v=>{try{localStorage.setItem('nd-consent',v)}catch(e){}$('consent').classList.remove('on')};
+$('c-ok').addEventListener('click',()=>setC('all'));
+$('c-no').addEventListener('click',()=>setC('essential'));
+
+/* routing */
+const view=$('post-view');
+const PAGES={privacy:'Privacy policy',terms:'Terms of use',disclaimer:'Disclaimer',contact:'Contact'};
+const show=html=>{view.innerHTML=html;view.classList.add('on');document.body.classList.add('reading');window.scrollTo(0,0)};
+const route=()=>{
+  const h=location.hash.slice(1);
+  const p=h.startsWith('post-')&&all().find(x=>'post-'+x.slug===h);
+  if(p){
+    const rel=all().filter(x=>x!==p&&x.cat===p.cat).slice(0,2);
+    const others=rel.length<2?rel.concat(all().filter(x=>x!==p&&!rel.includes(x)).slice(0,2-rel.length)):rel;
+    const body=p.body.replace(/(<\/p>[\s\S]*?<\/p>)/,'$1<div class="ad feed" style="margin:24px 0">In-article ad · responsive</div>');
+    show(`<div class="phead"><div class="wrap"><a class="btn" href="${p.date===latest?'#today':'#archive'}">← Back</a><br><span class="tag">${esc(p.cat)}</span><h1>${esc(p.title)}</h1><p>${esc(p.dek)}</p><span class="meta">Nirman Diary${p.date?' · '+esc(fmt(p.date))+(p.time?', '+esc(p.time)+' NPT':''):''} · ${readMin(p)} min read</span></div></div><div class="body">${body}${p.src&&p.src.length?`<div class="src"><h3>Sources</h3><ul>${p.src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ul></div>`:''}<div class="ad rect" style="margin:28px auto">Rectangle 336 × 280</div><h3 style="margin-top:32px">Keep reading</h3><div class="next">${others.map(card).join('')}</div></div>`);
+  }else if(PAGES[h]){
+    show(`<div class="phead"><div class="wrap"><a class="btn" href="#home">← Home</a><br><h1>${PAGES[h]}</h1></div></div><div class="body">${$('tpl-'+h).innerHTML}</div>`);
+  }else{
+    view.classList.remove('on');document.body.classList.remove('reading');view.innerHTML='';
+    if(h&&h!=='home'){const el=$(h);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
+  }
+};
+window.addEventListener('hashchange',route);
+route();
+
+fetch('posts.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  LIB=d.map(p=>({...p,date:'',time:''}));drawChips();drawArch();
+  if(location.hash.startsWith('#post-'))route();
+}).catch(()=>{$('count').textContent=`${POSTS.length} posts. The explainer library couldn't load; refresh to try again.`});
+}
+</script>
+</body>
+</html>
