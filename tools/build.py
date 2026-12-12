@@ -19,6 +19,69 @@ esc = lambda s: html.escape(str(s), quote=True)
 js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
 daily = D("daily.json"); pulse = D("pulse.json"); lead = D("lead.json"); library = D("library.json")
+
+# ---------- Markdown posts written by hand: tools/posts/*.md ----------
+def md_inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?!\w)", r"<i>\1</i>", t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
+    return t
+
+def md_to_html(text):
+    out, para, lst, box = [], [], None, False
+    def flush():
+        nonlocal para, lst
+        if para: out.append("<p>" + md_inline(" ".join(para)) + "</p>"); para = []
+        if lst: out.append("<ul>" + "".join(f"<li>{md_inline(i)}</li>" for i in lst) + "</ul>"); lst = None
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        if not line.strip(): flush(); continue
+        if line.startswith(":::box"):
+            flush(); title = line[6:].strip() or "Takeaway"
+            out.append(f'<div class="box"><h3>{md_inline(title)}</h3>'); box = True; continue
+        if line.strip() == ":::" and box:
+            flush(); out.append("</div>"); box = False; continue
+        if line.startswith("### "): flush(); out.append(f"<h3>{md_inline(line[4:])}</h3>"); continue
+        if line.startswith("## "): flush(); out.append(f"<h2>{md_inline(line[3:])}</h2>"); continue
+        if line.startswith("> "): flush(); out.append(f"<blockquote>{md_inline(line[2:])}</blockquote>"); continue
+        if re.match(r"^\s*[-*] ", line):
+            if para: flush()
+            lst = (lst or []) + [re.sub(r"^\s*[-*] ", "", line)]; continue
+        if lst: flush()
+        para.append(line.strip())
+    flush()
+    if box: out.append("</div>")
+    return "".join(out)
+
+def load_md_posts():
+    posts = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "tools", "posts", "*.md"))):
+        if os.path.basename(f).startswith("_"): continue
+        raw = open(f, encoding="utf-8").read().replace("\r\n", "\n")
+        m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+        assert m, f"{f}: missing the --- header block at the top"
+        meta, body = {}, m.group(2)
+        sources = []
+        for line in m.group(1).splitlines():
+            if not line.strip(): continue
+            if line.lstrip().startswith("- ") and "source" in meta:
+                item = line.lstrip()[2:].strip()
+                mm = re.match(r"^(.*?)\s*\|\s*(https?://\S+)$", item) or re.match(r"^(https?://\S+)$", item)
+                sources.append([mm.group(1), mm.group(2)] if mm and mm.lastindex == 2 else [item, item]); continue
+            k, _, v = line.partition(":")
+            meta[k.strip().lower()] = v.strip().strip('"')
+        slug = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", os.path.splitext(os.path.basename(f))[0])
+        for k in ("title", "date", "category", "summary"):
+            assert meta.get(k), f"{f}: '{k}:' is missing in the header"
+        datetime.date.fromisoformat(meta["date"])
+        posts.append({"slug": slug, "date": meta["date"], "time": meta.get("time", "09:00"), "cat": meta["category"],
+                      "title": meta["title"], "dek": meta["summary"], "body": md_to_html(body), "src": sources,
+                      **({"art": meta["image"]} if meta.get("image") else {})})
+    return posts
+
+daily = daily + load_md_posts()
+
 slugs = [p["slug"] for p in daily + library]
 dup = {s for s in slugs if slugs.count(s) > 1}
 assert not dup, f"duplicate slugs: {dup}"
