@@ -1,5 +1,40 @@
 [
  {
+  "d": "2026-12-21",
+  "t": "Energy ministry pauses Kathmandu Valley grid upgrades after outage complaints",
+  "s": "The NEA has suspended maintenance and upgrade work needing planned shutdowns for a few days, while underground cable laying continues, and says work will resume on a schedule that avoids peak hours.",
+  "src": "The Kathmandu Post",
+  "u": "https://kathmandupost.com/national/2026/12/21/nea-halts-planned-power-maintenance-in-kathmandu-valley"
+ },
+ {
+  "d": "2026-12-21",
+  "t": "Minister announces termination of Rs 2.46 billion Koshi Hospital building contract",
+  "s": "Sunil Lamsal ordered the 500-bed block's contract ended on site in Biratnagar; it was signed for 36 months and its third extension expires on 27 December.",
+  "src": "Onlinekhabar",
+  "u": "https://english.onlinekhabar.com/minister-lamsal-announces-termination-of-koshi-hospital-building-contract.html"
+ },
+ {
+  "d": "2026-12-21",
+  "t": "Dhulikhel–Khawa section of Araniko Highway fully closed to 9 January",
+  "s": "The closure covers sub-base repairs, with a cement-treated base planned for 10–18 January, and tipper trucks are banned on the section and two nearby routes.",
+  "src": "Khabarhub",
+  "u": "https://english.khabarhub.com/2026/21/580227/"
+ },
+ {
+  "d": "2026-12-21",
+  "t": "National demand hits 2,442.5 MW as domestic hydro output falls",
+  "s": "The NEA expects winter generation of 1,100–1,200 MW from 4,120 MW installed, with 431 MW cut off by Bhote Koshi flood damage and peak imports of 800–900 MW likely by February.",
+  "src": "Peoples' Review",
+  "u": "https://peoplesreview.com.np/2026/12/21/nepal-faces-winter-power-crunch-despite-4120-mw-installed-capacity/"
+ },
+ {
+  "d": "2026-12-21",
+  "t": "Flood authority seeks Rs 240 billion for 658 Bhote Koshi rebuilding plans",
+  "s": "The disaster authority has asked the Finance Ministry for the funds, and housing grants of Rs 600,000 to 800,000 per beneficiary are set by district type.",
+  "src": "Khabarhub",
+  "u": "https://english.khabarhub.com/2026/21/580358/"
+ },
+ {
   "d": "2026-12-20",
   "t": "India's 654 MW import approval nears its 31 December end",
   "s": "The NEA has asked for renewal as valley cuts continue amid grid work; a separate 350 MW exchange approval excludes 5–8 am and 5–9 pm, and the NEA expects peak import needs of 800–900 MW by mid-March.",
@@ -127,7 +162,7 @@
  },
  {
   "d": "2026-12-16",
-  "t": "Only 9.5 percent of the capital budget spent in five months",
+  "t": "Only 9.05 percent of the capital budget spent in five months",
   "s": "The government had spent Rs 39.025 billion of a Rs 431.106 billion capital budget by mid-December.",
   "src": "Nepal News",
   "u": "https://english.nepalnews.com/s/business/nepal-news-evening-economic-brief-december-16-2026/"
